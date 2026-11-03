@@ -3,7 +3,7 @@
 **Autor:** Adriano Parente Machado <br>
 **Área:** Análise de Dados e Business Intelligence
 
-🔗 [Acesse a aplicação online](https://simulador-custos-medicos.streamlit.app)
+🔗 [Acesse a aplicação online](https://simulador-custos-medicos.streamlit.app) | 📊 [Veja o dashboard no Power BI](https://app.powerbi.com/view?r=eyJrIjoiOWM4MmViZWQtNWQxOS00NGY4LTliNjgtYWZhNjI5OWMxMTg5IiwidCI6ImI3MDVjNDQ4LTRiYTAtNDgzNi1iYWI2LWE4YTFlNjljY2UyZiJ9)
 
 ---
 
