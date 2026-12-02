@@ -227,6 +227,9 @@ section[data-testid="stSidebar"] [data-testid="stNumberInput"] button {
     font-size: 1rem;
     line-height: 1.5;
     position: relative;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* ---------------- BOTÃO ---------------- */
@@ -395,7 +398,7 @@ st.markdown('''
     <div class="hero-eyebrow">Plano de saúde · Modelo preditivo</div>
     <div class="hero-title">Simulador de Custos Médicos</div>
     <div class="hero-sub">
-        Estime o impacto financeiro mensal de um colaborador no plano de saúde
+        Estime o impacto financeiro de um colaborador no plano de saúde
         com base no perfil demográfico e de saúde informado ao lado.
     </div>
 </div>
