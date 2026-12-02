@@ -62,7 +62,6 @@ O simulador permite que gestores de RH estimem o impacto financeiro mensal de um
 
 👉 [Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiOWM4MmViZWQtNWQxOS00NGY4LTliNjgtYWZhNjI5OWMxMTg5IiwidCI6ImI3MDVjNDQ4LTRiYTAtNDgzNi1iYWI2LWE4YTFlNjljY2UyZiJ9)
 
-## Dashboard (Power BI)
 ![Dashboard](images/Dashboard.png)
 
 
