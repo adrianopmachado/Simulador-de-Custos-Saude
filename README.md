@@ -9,7 +9,12 @@
 
 ## Sobre o projeto
 
-Este projeto analisa os principais fatores que impulsionam os custos de um plano de saúde corporativo e transforma essa análise em ferramentas úteis para RH e gestão de orçamento: um modelo preditivo de custos, um simulador web e um painel executivo no Power BI.
+**Estudo de caso.** Uma empresa do ramo alimentício, com mais de 20 mil colaboradores no Brasil, viu o custo do plano de saúde aumentar e fez uma pesquisa interna com 1.338 colaboradores sorteados aleatoriamente. A hipótese da área de Benefícios era que fumo e obesidade elevam esse custo. A análise e a solução aqui apresentadas foram desenvolvidas de forma independente, a partir de um projeto prático da formação da Preditiva, para responder a duas perguntas:
+
+1. Quais fatores estão mais relacionados ao custo do plano de saúde?
+2. Que ações preventivas a empresa pode adotar para reduzir esse custo?
+
+O projeto analisa os principais fatores que impulsionam os custos e transforma essa análise em ferramentas úteis para RH e gestão de orçamento: um modelo preditivo de custos, um simulador web e um painel executivo no Power BI.
 
 O trabalho passou por três etapas:
 
