@@ -224,7 +224,7 @@ O simulador permite que gestores de RH estimem o custo de saúde de um novo cola
 
 👉 [Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiOWM4MmViZWQtNWQxOS00NGY4LTliNjgtYWZhNjI5OWMxMTg5IiwidCI6ImI3MDVjNDQ4LTRiYTAtNDgzNi1iYWI2LWE4YTFlNjljY2UyZiJ9)
 
-O painel tem uma capa de navegação e três páginas. Cada gráfico traz um título que diz o que ele mostra e um subtítulo com a conclusão, calculado por medida DAX, então o texto se atualiza com os filtros.
+O painel tem uma capa de navegação e três páginas. Os gráficos trazem um título que diz o que eles mostram e, na maioria, um subtítulo com a conclusão, calculado por medida DAX, então o texto se atualiza com os filtros.
 
 ![Capa do painel](<images/Capa.png>)
 
@@ -307,6 +307,8 @@ Economia Simulada =
 ```
 </details>
 
+📚 Documentação completa das medidas, com descrição e código DAX: [docs/dicionario_de_medidas.md](docs/dicionario_de_medidas.md).
+
 Outros recursos: colunas calculadas para faixa etária e ordem do IMC (ordenação clínica dos eixos), tabela desconectada de cenários (atual x projetado), página de tooltip e formatação condicional na matriz.
 
 ### Como abrir o `.pbix` localmente
@@ -355,6 +357,7 @@ Power BI/           → relatório executivo (.pbix)
 dados/              → bases usadas nas análises
 models/             → modelo treinado (modelo_predicao_custos.pkl)
 notebooks/          → análise exploratória e treinamento do modelo
+docs/               → dicionário de medidas DAX
 images/             → prints do painel e do app usados no README
 app.py              → código principal da aplicação web
 requirements.txt    → bibliotecas utilizadas na aplicação
