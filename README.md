@@ -224,14 +224,90 @@ O simulador permite que gestores de RH estimem o custo de saúde de um novo cola
 
 👉 [Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiOWM4MmViZWQtNWQxOS00NGY4LTliNjgtYWZhNjI5OWMxMTg5IiwidCI6ImI3MDVjNDQ4LTRiYTAtNDgzNi1iYWI2LWE4YTFlNjljY2UyZiJ9)
 
-![Dashboard](images/Dashboard.png)
+O painel tem uma capa de navegação e três páginas. Cada gráfico traz um título que diz o que ele mostra e um subtítulo com a conclusão, calculado por medida DAX, então o texto se atualiza com os filtros.
 
-O painel foi organizado em quatro blocos:
+![Capa do painel](<images/Capa.png>)
 
-1. **Filtros de contexto** — segmentação por região, sexo e dependentes.
-2. **KPIs principais** — volume de vidas, custo mediano, % fumantes, % obesidade.
-3. **Análise dos fatores de custo** — gráficos mostrando o impacto do tabagismo e a progressão de custo por faixa de IMC.
-4. **Mapa de risco combinado** — heatmap cruzando tabagismo x IMC, destacando os grupos de maior custo.
+### 1. Visão Executiva: qual o tamanho do problema?
+
+![Visão Executiva](<images/Visão Executiva.png>)
+
+- **KPIs:** total de vidas, custo mediano, % de fumantes e % de obesidade.
+- **Custo mediano por status de fumante:** o fumante custa 4,7x mais que o não fumante.
+- **% das vidas x % do custo:** os fumantes são 20,5% das vidas e geram 49,5% do custo.
+- **Principais conclusões:** três textos dinâmicos, também calculados por DAX.
+
+### 2. Perfil de Risco: quem concentra o custo?
+
+![Perfil de Risco](<images/Perfil de Risco.png>)
+
+- **Faixa etária x status de fumante:** o custo cresce com a idade, sobretudo entre não fumantes.
+- **Faixa de IMC x status de fumante:** entre fumantes, a mediana salta 85% do sobrepeso para a obesidade grau I.
+- **Pareto por decil de custo:** as 10% vidas mais caras concentram 32% do custo.
+- **Matriz IMC x fumante:** mediana e número de pessoas (n) por célula; valores em amarelo indicam n menor que 30.
+
+### 3. Simulação: quanto se economizaria?
+
+![Simulação](<images/Simulação.png>)
+
+- **Parâmetro "e se?":** percentual de fumantes que deixam de fumar.
+- **KPIs da simulação:** custo atual, economia simulada, custo projetado e % de economia.
+- **Sensibilidade:** economia estimada para cada percentual de redução, de 0% a 50%.
+- **Escala para a empresa:** estimativa a partir do número de colaboradores informado.
+- **Premissas e limitações** descritas na própria página.
+
+**Interatividade:** segmentações de região, sexo e dependentes, tooltips de página nos gráficos principais (n, mediana, média e participação do grupo) e navegação por ícones na barra lateral e na capa.
+
+### Destaques técnicos (DAX e modelagem)
+
+<details>
+<summary><b>Medida que ignora o filtro certo (<code>% Fumantes</code>)</b></summary>
+
+Num gráfico já dividido por status de fumante, `CALCULATE(..., Fumante = "Sim")` no numerador substitui o filtro da barra, mas o denominador continua filtrado. Resultado: a barra "Não" mostrava fumantes ÷ não fumantes. A correção faz o denominador ignorar o filtro de fumante também:
+
+```dax
+% Fumantes =
+DIVIDE (
+    CALCULATE ( [Total Vidas], Custo_Saude[Fumante] = "Sim" ),
+    CALCULATE ( [Total Vidas], REMOVEFILTERS ( Custo_Saude[Fumante] ) ),
+    0
+)
+```
+</details>
+
+<details>
+<summary><b>Pareto com eixo desconectado (<code>Decis</code>)</b></summary>
+
+O decil de custo é uma coluna calculada com `RANKX`. O eixo do gráfico vem de uma tabela própria (`Decis`, sem relacionamento), e cada medida aplica o seu filtro de decil na tabela de fatos:
+
+```dax
+Pareto % Acumulado =
+VAR _d = MAX ( Decis[Decil] )
+VAR _acum =
+    CALCULATE (
+        [Custo Total],
+        REMOVEFILTERS ( Custo_Saude[Decil de Custo] ),
+        Custo_Saude[Decil de Custo] <= _d
+    )
+VAR _total =
+    CALCULATE ( [Custo Total], REMOVEFILTERS ( Custo_Saude[Decil de Custo] ) )
+RETURN
+    DIVIDE ( _acum, _total )
+```
+</details>
+
+<details>
+<summary><b>Simulação com parâmetro (<code>Economia Simulada</code>)</b></summary>
+
+O percentual vem de uma tabela de parâmetro (`GENERATESERIES`), usada em uma segmentação. A economia usa a diferença de custo médio entre fumantes e não fumantes:
+
+```dax
+Economia Simulada =
+[Fumantes] * [Redução Fumantes Valor] * [Dif Custo Médio Fumante]
+```
+</details>
+
+Outros recursos: colunas calculadas para faixa etária e ordem do IMC (ordenação clínica dos eixos), tabela desconectada de cenários (atual x projetado), página de tooltip e formatação condicional na matriz.
 
 ### Como abrir o `.pbix` localmente
 
@@ -248,14 +324,17 @@ Sem esse ajuste, a atualização dos dados retorna erro de arquivo não encontra
 
 Os principais indicadores foram conferidos entre o Power BI (medidas DAX) e o Python (pandas), usando o mesmo arquivo `custo_saude.csv`:
 
-| Indicador | Power BI | Python |
+| Indicador | Power BI (exibido) | Python |
 |---|---|---|
 | Total de vidas | 1.337 | 1.337 |
-| Custo mediano | R$ 938,62 | R$ 938,62 |
-| Custo mediano, fumantes | R$ 3.445,63 | R$ 3.445,63 |
-| Custo mediano, não fumantes | R$ 734,57 | R$ 734,57 |
+| Custo mediano | R$ 939 (valor exato: R$ 938,62) | R$ 938,62 |
+| Custo mediano, fumantes | R$ 3.446 (valor exato: R$ 3.445,63) | R$ 3.445,63 |
+| Custo mediano, não fumantes | R$ 735 (valor exato: R$ 734,57) | R$ 734,57 |
 | % de fumantes | 20,49% | 20,49% |
 | % de obesidade | 53,70% | 53,70% |
+| % do custo total gerado por fumantes | 49,46% | 49,46% |
+
+O painel exibe os valores em reais arredondados; os valores exatos conferem com os do Python.
 
 Para reproduzir no notebook:
 
@@ -266,6 +345,7 @@ print(df["Custo_Saude"].median().round(2))
 print(df.groupby("Fumante")["Custo_Saude"].median().round(2))
 print((df["Fumante"] == "Sim").mean().round(4))
 print(df["Classificacao_IMC"].str.startswith("Obesidade").mean().round(4))
+print((df.loc[df["Fumante"] == "Sim", "Custo_Saude"].sum() / df["Custo_Saude"].sum()).round(4))
 ```
 
 ## Estrutura do Repositório
@@ -275,7 +355,7 @@ Power BI/           → relatório executivo (.pbix)
 dados/              → bases usadas nas análises
 models/             → modelo treinado (modelo_predicao_custos.pkl)
 notebooks/          → análise exploratória e treinamento do modelo
-images/             → imagens usadas no README
+images/             → prints do painel e do app usados no README
 app.py              → código principal da aplicação web
 requirements.txt    → bibliotecas utilizadas na aplicação
 ```
@@ -300,7 +380,7 @@ A aplicação abrirá automaticamente no navegador em `http://localhost:8501`.
 
 - **Python:** Pandas, Scikit-Learn e Joblib para construir e salvar o modelo preditivo.
 - **Streamlit:** interface web e deploy em nuvem (Streamlit Community Cloud).
-- **Power BI + DAX:** camada de visualização e cálculo de KPIs.
+- **Power BI + DAX:** painel de 3 páginas com medidas DAX, tabelas de parâmetro (simulação "e se?"), tooltip de página e navegação por ícones.
 - **UI:** tema escuro personalizado (paleta teal & beige).
 
 ## Limitações
@@ -316,7 +396,6 @@ A aplicação abrirá automaticamente no navegador em `http://localhost:8501`.
 ## Próximos passos
 
 **Análise e BI**
-- Reestruturar o painel em páginas: visão executiva, perfil de risco (faixa etária, concentração de custo, matriz com tamanho da amostra) e simulação "e se?" de redução de fumantes.
 - Alinhar os cortes de IMC aos valores exatos da OMS (25 / 30 / 35 / 40) e reprocessar os indicadores.
 
 **Fase Data Science**
