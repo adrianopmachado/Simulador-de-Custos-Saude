@@ -61,7 +61,7 @@ def montar_escala_imc(imc):
 # ----------------------------------------------------------------------------
 # Configuração da página
 # ----------------------------------------------------------------------------
-st.set_page_config(page_title="Simulador de Custos Médicos", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="Simulador de Custos em Saúde", page_icon="🩺", layout="wide")
 
 # ----------------------------------------------------------------------------
 # CSS — identidade visual do projeto
@@ -396,7 +396,7 @@ with st.sidebar:
 st.markdown('''
 <div class="hero">
     <div class="hero-eyebrow">Plano de saúde · Modelo preditivo</div>
-    <div class="hero-title">Simulador de Custos Médicos</div>
+    <div class="hero-title">Simulador de Custos em Saúde</div>
     <div class="hero-sub">
         Estime o impacto financeiro de um colaborador no plano de saúde
         com base no perfil demográfico e de saúde informado ao lado.
@@ -474,6 +474,6 @@ else:
     ''', unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="footer-note">Projeto desenvolvido para portfólio · Modelo preditivo de custos médicos</div>',
+    '<div class="footer-note">Projeto desenvolvido para portfólio · Modelo preditivo de custos em saúde</div>',
     unsafe_allow_html=True
 )
