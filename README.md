@@ -398,9 +398,6 @@ A aplicação abrirá automaticamente no navegador em `http://localhost:8501`.
 
 ## Próximos passos
 
-**Análise e BI**
-- Alinhar os cortes de IMC aos valores exatos da OMS (25 / 30 / 35 / 40) e reprocessar os indicadores.
-
 **Fase Data Science**
 - Aplicar validação cruzada para confirmar que as métricas do modelo são estáveis, e não dependem de uma única divisão entre treino e teste.
 - Testar variáveis de interação (por exemplo, fumante x obesidade), já que a análise mostrou que a combinação dos dois fatores pesa mais do que a soma dos efeitos isolados.
